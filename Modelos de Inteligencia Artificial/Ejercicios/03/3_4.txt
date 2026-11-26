@@ -1,0 +1,12 @@
+- Tarea a automatizar: procesamiento de facturas
+- Proceso actual:   1. Recepción de la factura
+                    2. Un empleado abre la factura
+                    3. Mete los datos en el programa de contabilidad
+                    4. Verifica la correcta inserción de los datos
+                    5. Archiva el .pdf resultante
+- Problemas identificados: errores humanos en importes, fechas y otros datos, lentitud, trazabilidad
+- Técnica de IA: - OCR y analisis de docuemntos: los pdf con texto se leen directamente, los escaneados por OCR.
+                 - NLP para identificar los campos clave
+- Datos necesarios: historico de un gran volumen de facturas reales, la referencia de estaas etiquetas, plan contable, correcciones manuales
+- Integración con sistemas existentes: carpeta compartida para lectura de pdf, proceso para hacer OCR y extracción de datos, interfaz de revisión manual
+- Métricas de exito: precisión (el extraído frente al verdadero), tasa de automatización (facturaas hechas por IA/humano), tiempo usado por factura, ahorro, tasa de corrección humana.
