@@ -1,3 +1,6 @@
+import pandas as pd
+import numpy as np
+
 # Dataset simulado de ventas con valores faltantes
 ventas = pd.DataFrame({
     "tienda": ["A", "A", "B", "B", "C", "C", "D", "D"],
@@ -7,11 +10,25 @@ ventas = pd.DataFrame({
     "dia_semana": ["Lunes", "Martes", "Lunes", "Martes", "Lunes", "Martes", "Lunes", "Martes"]
 })
 
-# Tareas:
-# 1. Identifica cuántos valores faltantes hay en cada columna.
-# 2. Rellena los valores faltantes de "ventas" con la media de cada tienda.
-# 3. Rellena los valores faltantes de "inversion_mkt" con la media global.
-# 4. Codifica "dia_semana" como numérico usando `pd.get_dummies()`.
-# 5. Extrae X (características) e y (ventas) como arrays NumPy para un modelo de regresión.
+# 1. Valores faltantes por columna
+print(ventas.isnull().sum())
 
-# Tu solución aquí
+# 2. Rellenar "ventas" con la media de cada tienda
+ventas["ventas"] = ventas["ventas"].fillna(
+    ventas.groupby("tienda")["ventas"].transform("mean")
+)
+# La tienda C tiene los dos valores a NaN, así que su media también es NaN.
+# Para esos casos usamos la media global como respaldo:
+ventas["ventas"] = ventas["ventas"].fillna(ventas["ventas"].mean())
+
+# 3. Rellenar "inversion_mkt" con la media global
+ventas["inversion_mkt"] = ventas["inversion_mkt"].fillna(ventas["inversion_mkt"].mean())
+
+# 4. Codificar "dia_semana" con get_dummies
+ventas = pd.get_dummies(ventas, columns=["dia_semana"], dtype=int)
+
+# 5. Extraer X (características) e y (ventas) como arrays NumPy
+X = ventas.drop(columns=["ventas", "tienda"]).values
+y = ventas["ventas"].values
+
+print(X.shape, y.shape)   # (8, 4) (8,)
