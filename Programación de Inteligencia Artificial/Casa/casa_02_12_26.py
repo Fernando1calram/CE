@@ -88,19 +88,44 @@ df = pd.DataFrame({
 
 # 5.3
 
-df_ren = df.rename(columns={"nota": "puntuacion", "duracion_min": "minutos"})
-print("Copia renombrada:", list(df_ren.columns))
-print("Original intacto:", list(df.columns))
+#df_ren = df.rename(columns={"nota": "puntuacion", "duracion_min": "minutos"})
+#print("Copia renombrada:", list(df_ren.columns))
+#print("Original intacto:", list(df.columns))
+#
+#df.rename(columns={"nota": "puntuacion"}, inplace=True)
+# print("\nRenombrado in situ:", list(df.columns))
+ 
+#df.index = ["El orfanato", "REC", "Los otros", "Tesis", "Verónica"]
+# print("\nCon títulos como índice:\n", df)
+# print("\nPuntuación de REC:", df.loc["REC", "puntuacion"])
 
-df.rename(columns={"nota": "puntuacion"}, inplace=True)
-print("\nRenombrado in situ:", list(df.columns))
+#df_idx = df.reset_index(drop=True).set_index("titulo")
+#print("\nset_index('titulo'):\n", df_idx.head(3))
 
-df.index = ["El orfanato", "REC", "Los otros", "Tesis", "Verónica"]
-print("\nCon títulos como índice:\n", df)
-print("\nPuntuación de REC:", df.loc["REC", "puntuacion"])
+#df.rename(columns={"puntuacion": "nota"}, inplace=True)
+#print("\nNombre restaurado:", "nota" in df.columns)
 
-df_idx = df.reset_index(drop=True).set_index("titulo")
-print("\nset_index('titulo'):\n", df_idx.head(3))
+# 6.1
 
-df.rename(columns={"puntuacion": "nota"}, inplace=True)
-print("\nNombre restaurado:", "nota" in df.columns)
+#print("Nota ascendente: ", df.sort_values("nota"))
+#print("Por nota descendente", df.sort_values("nota", ascending=False))
+#print("Por año ascendente y nota descendente", df.sort_values(["anio", "nota"], ascending=[True, False]))
+
+df_copia = df.copy()
+df_copia.sort_values("nota", ascending=False, inplace=True)
+#print("Ordenado in situ: ", df_copia)
+df_copia.sort_index(inplace=True)
+#print("Vuelta al orden del indice: ", df_copia)
+
+# 6.2
+
+df["rango_nota"] = df["nota"].rank(ascending=False).astype(int)
+#print("Ranking de notas: " , df[["titulo","nota","rango_nota"]])
+
+# 7.1
+
+df["nota_x_horas"] = df["nota"] * (df["duracion_min"] / 60)
+df["nota_doble"] = df["nota"] * 2
+extra = pd.Series([0.1,0.2,0.3,0.4,0.5], index=df.index)
+df["nota_extra"] = df["nota"] + extra
+print("Operaciones aritméticas: " , df[["titulo","nota","nota_doble","nota_extra"]])
