@@ -53,4 +53,4 @@ df.columns = nombres
 
 print("Filas y columnas concretas: ", df.iloc[[4,10],[0,2]])
 print("Longitud del sépalo mayor que cinco: ", df[df['longitud_sepalo'] >5])
-print("Longitud del sépalo mayor que cinco: ", df[(df['longitud_sepalo'] >5) & (df['longitud_petalo'] > 1.4)])
+print("Longitud del sépalo mayor que cinco y longitud de sepalo mayor de 1.4: ", df[(df['longitud_sepalo'] > 5) & (df['longitud_petalo'] > 1.4)])

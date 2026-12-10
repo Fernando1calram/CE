@@ -28,7 +28,7 @@ def regla_libro_terror(hechos):
         and hechos.get("edad", 0) >= 16
     )
 
-def regla_libro_ciencia_ficciojn(hechos):
+def regla_libro_ciencia_ficcion(hechos):
     return(
         hechos.get("formato") == "libro"
         and hechos.get("genero") == "ciencia_ficcion"
@@ -59,7 +59,7 @@ sistema_libros = SistemaBasadoEnReglas()
 # Agregar 3 reglas
 
 sistema_libros.agregar_regla(regla_libro_terror,accion_libro_terror)
-sistema_libros.agregar_regla(regla_libro_ciencia_ficciojn,accion_libro_ciencia_ficcion_larga)
+sistema_libros.agregar_regla(regla_libro_ciencia_ficcion,accion_libro_ciencia_ficcion_larga)
 sistema_libros.agregar_regla(regla_libro_drama,accion_libro_drama)
 
 # Hechos de entrada
