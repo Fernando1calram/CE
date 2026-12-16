@@ -20,6 +20,7 @@ datos_pacientes.drop(columns=["id"], inplace=True)
 datos_pacientes["diagnostico"] = datos_pacientes["diagnostico"].map({"benigno": 0, "maligno": 1})
 # 4. Extrae las características (X) y las etiquetas (y) como arrays NumPy.
 X = datos_pacientes[["edad", "indice_tumor", "profundidad"]].to_numpy()
+print("X", X)
 y = datos_pacientes["diagnostico"].to_numpy()
 # 5. Verifica que X es un array 2D y y es 1D.
 print("X:", type(X), "| ndim =", X.ndim, "| shape =", X.shape)
