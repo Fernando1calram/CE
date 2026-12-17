@@ -1,4 +1,6 @@
 import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
 
 # 1
 
@@ -51,6 +53,50 @@ df.columns = nombres
 
 # 10
 
-print("Filas y columnas concretas: ", df.iloc[[4,10],[0,2]])
-print("Longitud del sépalo mayor que cinco: ", df[df['longitud_sepalo'] >5])
-print("Longitud del sépalo mayor que cinco y longitud de sepalo mayor de 1.4: ", df[(df['longitud_sepalo'] > 5) & (df['longitud_petalo'] > 1.4)])
+#print("Filas y columnas concretas: ", df.iloc[[4,10],[0,2]])
+#print("Longitud del sépalo mayor que cinco: ", df[df['longitud_sepalo'] >5])
+#print("Longitud del sépalo mayor que cinco y longitud de sepalo mayor de 1.4: ", df[(df['longitud_sepalo'] > 2) & (df['longitud_petalo'] > 1.4)])
+
+# 11
+
+#print("Longitud sepalo menos longitud petalo: ", df['longitud_sepalo'] - df['longitud_petalo'])
+#print("Descubrimos si hay valores perdidos: ", df.isna().sum())
+
+# 12
+
+#print("sum sum", df.isna().sum().sum())
+#df['longitud_petalo'][:2] = np.nan
+
+# 13
+
+#df['longitud_petalo'] = df['longitud_petalo'].fillna(2)
+#print(df['longitud_petalo'])
+
+# 14
+
+#print("Mean: ", df['longitud_petalo'].mean())
+#print("Mediana: ", df['longitud_petalo'].median())
+#print("Max: " , df['longitud_petalo'].max())
+#print("Min: " , df['longitud_petalo'].min())
+#print("Convertir en negativo valores del ancho del sépalo: ", df['ancho_sepalo'].apply(lambda x: -x))
+#print("Elevar al cuadrado valores del ancho del sépalo: ", df['ancho_sepalo'].apply(lambda x: x**2))
+
+# 15
+
+#print("La media de cada clase relativa al ancho del pétalo: ", df.groupby('clase')['ancho_petalo'].mean())
+df_group = df.groupby('clase')['ancho_petalo'].mean()
+df_group.name = 'media_ancho_petalo'
+
+# 16
+
+df_join = df.join(df_group, on=['clase'], how='inner')
+#print(df_join.head())
+
+# 17
+
+print(df_join['media_ancho_petalo'].plot())
+print(df_join['longitud_petalo'].plot())
+df_join.plot(figsize=[12,7])
+print(df_join.plot())
+df_join['longitud_petalo'].plot(kind='bar')
+plt.show()
